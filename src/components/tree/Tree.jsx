@@ -164,6 +164,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -248,6 +249,7 @@ function GlowBranch({ branch, opacity }) {
 }
 
 function Tree() {
+  const isMobile = useMediaQuery('(max-width: 767px)')
   const [treeOpacity, setTreeOpacity] = useState(1)
 
   useEffect(() => {
@@ -256,12 +258,15 @@ function Tree() {
       const scrollY = window.scrollY
       const vh = window.innerHeight
       // At top = full opacity, after 30% scroll = faded
-      const fade = Math.max(0.35, 1 - (scrollY / (vh * 0.6)) * 0.55)
+      const minOpacity = isMobile ? 0.12 : 0.35
+      const maxFade = isMobile ? 0.35 : 0.55
+      const fade = Math.max(minOpacity, (isMobile ? 0.25 : 1) - (scrollY / (vh * 0.6)) * maxFade)
       setTreeOpacity(fade)
     }
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [isMobile])
 
   return (
     <div style={{

@@ -197,8 +197,13 @@
 // export default About
 
 import { motion } from 'framer-motion'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 
 function About() {
+  const isMobile = useMediaQuery('(max-width: 767px)')
+  const isTablet = useMediaQuery('(max-width: 1023px)')
+  const isStacked = isMobile || isTablet
+
   return (
     <div style={{
       minHeight: '100vh',
@@ -208,7 +213,7 @@ function About() {
       justifyContent: 'center',
       position: 'relative',
       overflow: 'hidden',
-      padding: '80px 6%',
+      padding: isMobile ? '60px 16px' : '80px 6%',
     }}>
       {/* BG glow */}
       <div style={{
@@ -218,53 +223,57 @@ function About() {
       }} />
 
       {/* Branch line animation coming from left */}
-      <motion.div
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        transition={{ duration: 1.2, delay: 0.3, ease: 'easeOut' }}
-        viewport={{ once: true }}
-        style={{
-          position: 'absolute',
-          left: 0, top: '50%',
-          width: '18%', height: '2px',
-          background: 'linear-gradient(90deg, transparent, #8b5cf6)',
-          transformOrigin: 'left',
-          boxShadow: '0 0 12px rgba(139,92,246,0.5)',
-        }}
-      />
+      {!isStacked && (
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          transition={{ duration: 1.2, delay: 0.3, ease: 'easeOut' }}
+          viewport={{ once: true }}
+          style={{
+            position: 'absolute',
+            left: 0, top: '50%',
+            width: '18%', height: '2px',
+            background: 'linear-gradient(90deg, transparent, #8b5cf6)',
+            transformOrigin: 'left',
+            boxShadow: '0 0 12px rgba(139,92,246,0.5)',
+          }}
+        />
+      )}
 
       {/* Card */}
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 1.2 }}
+        transition={{ duration: 0.9, delay: 0.5 }}
         viewport={{ once: true }}
         style={{
           maxWidth: '860px', width: '100%',
           background: 'rgba(12,0,24,0.75)',
           border: '1px solid rgba(139,92,246,0.22)',
           borderRadius: '24px',
-          padding: '60px',
+          padding: isMobile ? '36px 20px' : '60px',
           backdropFilter: 'blur(20px)',
           display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: '56px',
+          gridTemplateColumns: isStacked ? '1fr' : '1fr 1fr',
+          gap: isStacked ? '36px' : '56px',
           position: 'relative',
           zIndex: 1,
         }}
       >
         {/* Decorative corner branch */}
-        <svg style={{ position: 'absolute', top: 0, left: 0, width: '120px', height: '120px', opacity: 0.15 }}>
-          <path d="M0 120 C30 80, 60 50, 120 0" fill="none" stroke="#8b5cf6" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M0 120 C20 90, 10 60, 40 30" fill="none" stroke="#a78bfa" strokeWidth="1" strokeLinecap="round" />
-        </svg>
+        {!isMobile && (
+          <svg style={{ position: 'absolute', top: 0, left: 0, width: '120px', height: '120px', opacity: 0.15 }}>
+            <path d="M0 120 C30 80, 60 50, 120 0" fill="none" stroke="#8b5cf6" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M0 120 C20 90, 10 60, 40 30" fill="none" stroke="#a78bfa" strokeWidth="1" strokeLinecap="round" />
+          </svg>
+        )}
 
         {/* LEFT */}
         <div>
           <motion.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            transition={{ delay: 1.5 }}
+            transition={{ delay: 0.6 }}
             viewport={{ once: true }}
             style={{
               fontFamily: 'Space Mono, monospace', fontSize: '0.65rem',
@@ -276,7 +285,7 @@ function About() {
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.6 }}
+            transition={{ delay: 0.7 }}
             viewport={{ once: true }}
             style={{
               fontFamily: 'Playfair Display, serif',
@@ -291,7 +300,7 @@ function About() {
           <motion.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            transition={{ delay: 1.8 }}
+            transition={{ delay: 0.8 }}
             viewport={{ once: true }}
             style={{
               fontFamily: 'Playfair Display, serif',
@@ -309,7 +318,7 @@ function About() {
           <motion.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            transition={{ delay: 2 }}
+            transition={{ delay: 0.9 }}
             viewport={{ once: true }}
             style={{
               fontFamily: 'Playfair Display, serif',
@@ -336,7 +345,7 @@ function About() {
               key={item.label}
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
-              transition={{ delay: 1.7 + i * 0.15 }}
+              transition={{ delay: 0.8 + i * 0.15 }}
               viewport={{ once: true }}
               style={{
                 background: 'rgba(30,0,53,0.6)',
@@ -367,7 +376,7 @@ function About() {
                 key={t}
                 initial={{ opacity: 0, scale: 0.7 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 2.2 + i * 0.1 }}
+                transition={{ delay: 1.2 + i * 0.1 }}
                 viewport={{ once: true }}
                 style={{
                   padding: '4px 12px',

@@ -1,12 +1,15 @@
 import { motion } from 'framer-motion'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 
 function Footer() {
+  const isMobile = useMediaQuery('(max-width: 767px)')
+
   return (
     <footer style={{
       position: 'relative',
       background: 'linear-gradient(180deg, #06000e 0%, #020008 100%)',
       overflow: 'hidden',
-      padding: '60px 8% 40px',
+      padding: isMobile ? '60px 16px 40px' : '60px 8% 40px',
     }}>
       {/* Soil glow */}
       <div style={{
@@ -76,8 +79,8 @@ function Footer() {
         {/* Top row */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: '1fr auto 1fr',
-          gap: '40px',
+          gridTemplateColumns: isMobile ? '1fr' : '1fr auto 1fr',
+          gap: isMobile ? '32px' : '40px',
           alignItems: 'flex-start',
           marginBottom: '60px',
         }}>
@@ -87,6 +90,7 @@ function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
             viewport={{ once: true }}
+            style={{ textAlign: isMobile ? 'center' : 'left' }}
           >
             <h3 style={{
               fontFamily: 'Playfair Display, serif',
@@ -128,19 +132,24 @@ function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
             viewport={{ once: true }}
-            style={{ textAlign: 'right' }}
+            style={{ textAlign: isMobile ? 'center' : 'right' }}
           >
             <p style={{
               fontFamily: 'Space Mono, monospace', fontSize: '1.1rem',
               color: '#7c3aed', letterSpacing: '2px',
               textTransform: 'uppercase', marginBottom: '12px',
             }}>Find Me At</p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-end' }}>
+            <div style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '8px',
+              alignItems: isMobile ? 'center' : 'flex-end',
+            }}>
               {['GitHub ↗', 'LinkedIn ↗', 'Twitter ↗', 'Dribbble ↗'].map((link, i) => (
                 <motion.a
                   key={link} href="#"
-                  initial={{ opacity: 0, x: 16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, x: isMobile ? 0 : 16, y: isMobile ? 10 : 0 }}
+                  whileInView={{ opacity: 1, x: 0, y: 0 }}
                   transition={{ delay: 0.8 + i * 0.1 }}
                   viewport={{ once: true }}
                   style={{

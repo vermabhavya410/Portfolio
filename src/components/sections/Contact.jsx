@@ -186,8 +186,13 @@
 
 
 import { motion } from 'framer-motion'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 
 function Contact() {
+  const isMobile = useMediaQuery('(max-width: 767px)')
+  const isTablet = useMediaQuery('(max-width: 1023px)')
+  const isStacked = isMobile || isTablet
+
   const inputStyle = {
     background: 'rgba(12,0,24,0.7)',
     border: '1px solid rgba(139,92,246,0.2)',
@@ -206,7 +211,7 @@ function Contact() {
       minHeight: '100vh',
       width: '100%',
       display: 'grid',
-      gridTemplateColumns: '1fr 1fr',
+      gridTemplateColumns: isStacked ? '1fr' : '1fr 1fr',
       position: 'relative',
       overflow: 'hidden',
     }}>
@@ -218,31 +223,33 @@ function Contact() {
       }} />
 
       {/* Branch reveal line from top */}
-      <motion.div
-        initial={{ scaleY: 0 }}
-        whileInView={{ scaleY: 1 }}
-        transition={{ duration: 0.9, delay: 0.3 }}
-        viewport={{ once: true }}
-        style={{
-          position: 'absolute',
-          top: 0, left: '50%',
-          height: '15%', width: '2px',
-          background: 'linear-gradient(180deg, transparent, #8b5cf6)',
-          transformOrigin: 'top',
-          boxShadow: '0 0 12px rgba(139,92,246,0.5)',
-        }}
-      />
+      {!isStacked && (
+        <motion.div
+          initial={{ scaleY: 0 }}
+          whileInView={{ scaleY: 1 }}
+          transition={{ duration: 0.9, delay: 0.3 }}
+          viewport={{ once: true }}
+          style={{
+            position: 'absolute',
+            top: 0, left: '50%',
+            height: '15%', width: '2px',
+            background: 'linear-gradient(180deg, transparent, #8b5cf6)',
+            transformOrigin: 'top',
+            boxShadow: '0 0 12px rgba(139,92,246,0.5)',
+          }}
+        />
+      )}
 
       {/* LEFT — poetic text */}
       <motion.div
-        initial={{ opacity: 0, x: -50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1, delay: 1.0 }}
+        initial={{ opacity: 0, x: isStacked ? 0 : -50, y: isStacked ? 20 : 0 }}
+        whileInView={{ opacity: 1, x: 0, y: 0 }}
+        transition={{ duration: 1, delay: isStacked ? 0.2 : 0.4 }}
         viewport={{ once: true }}
         style={{
           display: 'flex', flexDirection: 'column',
           justifyContent: 'center',
-          padding: '80px 4% 80px 8%',
+          padding: isStacked ? '60px 16px 24px' : '80px 4% 80px 8%',
           position: 'relative', zIndex: 1,
         }}
       >
@@ -250,12 +257,14 @@ function Contact() {
           fontFamily: 'Space Mono, monospace', fontSize: '0.95rem', fontWeight: 500,
           color: '#7c3aed', letterSpacing: '3px',
           textTransform: 'uppercase', marginBottom: '14px',
+          textAlign: isStacked ? 'center' : 'left',
         }}>Get In Touch</p>
 
         <h2 style={{
           fontFamily: 'Playfair Display, serif',
           fontSize: 'clamp(2rem, 4vw, 3.8rem)',
           color: '#ede9fe', lineHeight: 1.2, marginBottom: '28px',
+          textAlign: isStacked ? 'center' : 'left',
         }}>
           Let's grow<br />
           <em style={{ color: '#c4b5fd' }}>something</em><br />
@@ -266,19 +275,26 @@ function Contact() {
           fontFamily: 'Playfair Display, serif',
           fontStyle: 'italic', fontSize: '1rem',
           color: '#9d71fb', lineHeight: 1.9,
-          maxWidth: '320px', marginBottom: '40px',
+          maxWidth: isStacked ? '100%' : '320px',
+          marginBottom: '40px',
+          textAlign: isStacked ? 'center' : 'left',
         }}>
           "Every great tree begins with a single seed.
           Every great story — with a single conversation."
         </p>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <div style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '14px',
+          alignItems: isStacked ? 'center' : 'flex-start',
+        }}>
           {['GitHub', 'LinkedIn', 'Twitter'].map((s, i) => (
             <motion.a
               key={s} href="#"
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ delay: 1.4 + i * 0.12 }}
+              initial={{ opacity: 0, x: isStacked ? 0 : -20, y: isStacked ? 10 : 0 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              transition={{ delay: 0.6 + i * 0.12 }}
               viewport={{ once: true }}
               style={{
                 fontFamily: 'Space Mono, monospace',
@@ -289,10 +305,12 @@ function Contact() {
                 transition: 'color 0.3s',
               }}
             >
-              <span style={{
-                width: '28px', height: '1px',
-                background: 'rgba(139,92,246,0.4)',
-              }} />
+              {!isStacked && (
+                <span style={{
+                  width: '28px', height: '1px',
+                  background: 'rgba(139,92,246,0.4)',
+                }} />
+              )}
               {s} ↗
             </motion.a>
           ))}
@@ -301,18 +319,18 @@ function Contact() {
 
       {/* RIGHT — form */}
       <motion.div
-        initial={{ opacity: 0, x: 50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1, delay: 1.2 }}
+        initial={{ opacity: 0, x: isStacked ? 0 : 50, y: isStacked ? 20 : 0 }}
+        whileInView={{ opacity: 1, x: 0, y: 0 }}
+        transition={{ duration: 1, delay: isStacked ? 0.3 : 0.6 }}
         viewport={{ once: true }}
         style={{
           display: 'flex', flexDirection: 'column',
           justifyContent: 'center',
-          padding: '80px 8% 80px 4%',
+          padding: isStacked ? '24px 16px 60px' : '80px 8% 80px 4%',
           position: 'relative', zIndex: 1,
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '500px', width: '100%', margin: '0 auto' }}>
           {[
             { ph: 'Your name', type: 'text' },
             { ph: 'your@email.com', type: 'email' },
@@ -323,7 +341,7 @@ function Contact() {
               type={f.type}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.5 + i * 0.15 }}
+              transition={{ delay: 0.5 + i * 0.15 }}
               viewport={{ once: true }}
               style={inputStyle}
             />
@@ -333,14 +351,14 @@ function Contact() {
             rows={5}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.8 }}
+            transition={{ delay: 0.8 }}
             viewport={{ once: true }}
             style={{ ...inputStyle, resize: 'vertical' }}
           />
           <motion.button
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 2 }}
+            transition={{ delay: 1.0 }}
             viewport={{ once: true }}
             whileHover={{ scale: 1.02, boxShadow: '0 0 40px rgba(139,92,246,0.5)' }}
             whileTap={{ scale: 0.98 }}

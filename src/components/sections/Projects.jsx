@@ -189,6 +189,7 @@
 
 
 import { motion } from 'framer-motion'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 
 const PROJECTS = [
   {
@@ -213,20 +214,20 @@ const PROJECTS = [
   },
 ]
 
-function ProjectLeaf({ project, index }) {
+function ProjectLeaf({ project, index, isMobile }) {
   const isLeft = index % 2 === 0
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: isLeft ? -60 : 60, y: 30 }}
+      initial={{ opacity: 0, x: isMobile ? 0 : (isLeft ? -60 : 60), y: 30 }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      transition={{ duration: 0.8, delay: 1.2 + index * 0.2 }}
+      transition={{ duration: 0.8, delay: isMobile ? 0.1 + index * 0.1 : 0.3 + index * 0.15 }}
       viewport={{ once: true }}
       whileHover={{ y: -8, transition: { duration: 0.25 } }}
       style={{
         background: 'rgba(12,0,24,0.82)',
         border: `1px solid ${project.color}30`,
-        borderRadius: isLeft ? '16px 4px 16px 4px' : '4px 16px 4px 16px',
+        borderRadius: (isLeft && !isMobile) ? '16px 4px 16px 4px' : '4px 16px 4px 16px',
         padding: '28px 24px',
         backdropFilter: 'blur(16px)',
         cursor: 'pointer',
@@ -244,14 +245,16 @@ function ProjectLeaf({ project, index }) {
       }}>{project.num}</div>
 
       {/* Leaf vein accent */}
-      <div style={{
-        position: 'absolute',
-        top: 0, bottom: 0,
-        left: isLeft ? '0' : 'auto',
-        right: isLeft ? 'auto' : '0',
-        width: '3px',
-        background: `linear-gradient(180deg, transparent, ${project.color}50, transparent)`,
-      }} />
+      {!isMobile && (
+        <div style={{
+          position: 'absolute',
+          top: 0, bottom: 0,
+          left: isLeft ? '0' : 'auto',
+          right: isLeft ? 'auto' : '0',
+          width: '3px',
+          background: `linear-gradient(180deg, transparent, ${project.color}50, transparent)`,
+        }} />
+      )}
 
       {/* Glowing dot */}
       <div style={{
@@ -307,6 +310,10 @@ function ProjectLeaf({ project, index }) {
 }
 
 function Projects() {
+  const isMobile = useMediaQuery('(max-width: 767px)')
+  const isTablet = useMediaQuery('(max-width: 1023px)')
+  const isStacked = isMobile || isTablet
+
   return (
     <div style={{
       minHeight: '100vh',
@@ -315,7 +322,7 @@ function Projects() {
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
-      padding: '80px 6%',
+      padding: isMobile ? '60px 16px' : '80px 6%',
       position: 'relative',
       overflow: 'hidden',
     }}>
@@ -330,9 +337,9 @@ function Projects() {
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
+        transition={{ duration: 0.8, delay: 0.3 }}
         viewport={{ once: true }}
-        style={{ textAlign: 'center', marginBottom: '52px', zIndex: 1 }}
+        style={{ textAlign: 'center', marginBottom: isMobile ? '36px' : '52px', zIndex: 1 }}
       >
         <p style={{
           fontFamily: 'Space Mono, monospace', fontSize: '0.75rem',fontWeight: 500,
@@ -349,32 +356,34 @@ function Projects() {
       </motion.div>
 
       {/* Central branch line */}
-      <motion.div
-        initial={{ scaleY: 0 }}
-        whileInView={{ scaleY: 1 }}
-        transition={{ duration: 1, delay: 0.7 }}
-        viewport={{ once: true }}
-        style={{
-          position: 'absolute',
-          left: '50%', top: '160px', bottom: '80px',
-          width: '1px',
-          background: 'linear-gradient(180deg, rgba(139,92,246,0.5), rgba(139,92,246,0.1))',
-          transform: 'translateX(-50%)',
-          transformOrigin: 'top',
-          boxShadow: '0 0 12px rgba(139,92,246,0.3)',
-        }}
-      />
+      {!isStacked && (
+        <motion.div
+          initial={{ scaleY: 0 }}
+          whileInView={{ scaleY: 1 }}
+          transition={{ duration: 1, delay: 0.7 }}
+          viewport={{ once: true }}
+          style={{
+            position: 'absolute',
+            left: '50%', top: '160px', bottom: '80px',
+            width: '1px',
+            background: 'linear-gradient(180deg, rgba(139,92,246,0.5), rgba(139,92,246,0.1))',
+            transform: 'translateX(-50%)',
+            transformOrigin: 'top',
+            boxShadow: '0 0 12px rgba(139,92,246,0.3)',
+          }}
+        />
+      )}
 
-      {/* Project cards — 2 column staggered */}
+      {/* Project cards — responsive staggered grid */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
+        gridTemplateColumns: isStacked ? '1fr' : '1fr 1fr',
         gap: '24px',
         maxWidth: '860px', width: '100%',
         position: 'relative', zIndex: 1,
       }}>
         {PROJECTS.map((p, i) => (
-          <ProjectLeaf key={p.title} project={p} index={i} />
+          <ProjectLeaf key={p.title} project={p} index={i} isMobile={isStacked} />
         ))}
       </div>
     </div>

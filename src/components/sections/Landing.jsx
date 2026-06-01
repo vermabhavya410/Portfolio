@@ -231,8 +231,11 @@
 // export default Landing
 
 import { motion } from 'framer-motion'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 
 function Landing() {
+  const isMobile = useMediaQuery('(max-width: 767px)')
+
   return (
     <div style={{
       height: '100vh',
@@ -240,16 +243,19 @@ function Landing() {
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'flex-start',
-      paddingTop: '18vh',
+      paddingTop: isMobile ? '24vh' : '18vh',
       position: 'relative',
       overflow: 'hidden',
+      paddingLeft: '16px',
+      paddingRight: '16px',
     }}>
       {/* Background glow */}
       <div style={{
         position: 'absolute',
         top: '35%', left: '50%',
         transform: 'translate(-50%, -50%)',
-        width: '700px', height: '400px',
+        width: isMobile ? '320px' : '700px',
+        height: isMobile ? '240px' : '400px',
         background: 'radial-gradient(ellipse, rgba(124,58,237,0.18) 0%, transparent 70%)',
         pointerEvents: 'none',
       }} />
@@ -262,20 +268,20 @@ function Landing() {
         style={{
           display: 'inline-flex',
           alignItems: 'center',
-          gap: '10px',
+          gap: isMobile ? '6px' : '10px',
           marginBottom: '24px',
         }}
       >
         <div style={{
-          width: '32px', height: '1px',
+          width: isMobile ? '16px' : '32px', height: '1px',
           background: 'rgba(124,58,237,0.7)',
           boxShadow: '0 0 8px rgba(124,58,237,0.6)',
         }} />
         <span style={{
           fontFamily: 'Space Mono, monospace',
-          fontSize: '0.72rem',
+          fontSize: isMobile ? '0.62rem' : '0.72rem',
           color: '#9d71fb',
-          letterSpacing: '5px',
+          letterSpacing: isMobile ? '3px' : '5px',
           textTransform: 'uppercase',
           background: 'rgba(124,58,237,0.08)',
           border: '1px solid rgba(124,58,237,0.25)',
@@ -283,7 +289,7 @@ function Landing() {
           borderRadius: '999px',
         }}>Portfolio</span>
         <div style={{
-          width: '32px', height: '1px',
+          width: isMobile ? '16px' : '32px', height: '1px',
           background: 'rgba(124,58,237,0.7)',
           boxShadow: '0 0 8px rgba(124,58,237,0.6)',
         }} />
@@ -296,12 +302,12 @@ function Landing() {
         transition={{ duration: 1.6, ease: 'easeOut', delay: 0.7 }}
         style={{
           fontFamily: "'Playfair Display', serif",
-          fontSize: 'clamp(3.1rem, 8vw, 7.1rem)',
+          fontSize: 'clamp(2.5rem, 8vw, 7.1rem)',
           fontWeight: 700,
           color: '#ede9fe',
           letterSpacing: '0.04em',
-          lineHeight: 1.05,
-          textShadow: '0 0 60px rgba(139,92,246,0.65), 0 0 130px rgba(139,92,246,0.28)',
+          lineHeight: 1.15,
+          textShadow: '0 0 40px rgba(139,92,246,0.65), 0 0 90px rgba(139,92,246,0.28)',
           margin: 0,
           textAlign: 'center',
         }}
@@ -328,15 +334,18 @@ function Landing() {
         transition={{ duration: 1.6, delay: 2 }}
         style={{
           fontFamily: "'Space Mono', monospace",
-          fontSize: 'clamp(0.85rem, 1.3vw, 0.82rem)',
+          fontSize: 'clamp(0.65rem, 1.8vw, 0.85rem)',
           color: '#c1a5fe',
-          letterSpacing: '0.3em',
+          letterSpacing: isMobile ? '0.12em' : '0.25em',
           textTransform: 'uppercase',
           margin: 0,
-          background: 'rgba(124,58,237,0.1)',
+          background: 'rgba(12,0,24,0.1)',
           border: '1px solid rgba(124,58,237,0.25)',
           padding: '5px 14px',
           borderRadius: '999px',
+          textAlign: 'center',
+          maxWidth: '90%',
+          lineHeight: 1.4,
         }}
       >
         Never-Ending Experiences of Coding
